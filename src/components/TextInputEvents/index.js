@@ -15,7 +15,6 @@ const TextInputEvents = () => {
     <View style={styles.container}>
       <Text style={styles.title}>Lesson 2: Text Input Events</Text>
       
-      {/* Theory Section - FIXED: All text in <Text> components */}
       <View style={styles.theoryBox}>
         <Text style={styles.theoryTitle}>Text Input Events 📝</Text>
         <Text style={styles.theoryText}>
@@ -54,10 +53,9 @@ const TextInputEvents = () => {
           placeholder="Type your email here..."
           value={email}
           onChangeText={setEmail}
-          keyboardType="email-address"
+          // keyboardType="email-address"
         />
-        {/* FIXED: Conditional rendering with proper Text components */}
-        {email.includes('@') ? (
+         {email.includes('@gmail.com') ? (
           <Text style={styles.validEmail}>✅ Valid email format</Text>
         ) : (
           <Text style={styles.invalidEmail}>❌ Email should contain @</Text>
@@ -81,10 +79,10 @@ const TextInputEvents = () => {
         </Text>
       </View>
 
-      {/* Live Preview - FIXED: All text properly wrapped */}
+      
      
 
-      {/* Simple Explanation - FIXED */}
+      
       <View style={styles.explanation}>
         <Text style={styles.explanationTitle}>How Text Input Works:</Text>
         <Text style={styles.explanationText}>

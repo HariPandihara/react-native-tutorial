@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Button, Alert, StyleSheet } from 'react-native';
 
-/**
- * BUTTON EVENTS - LESSON 1
- * 
- * What you'll learn:
- * 1. What is an event?
- * 2. How to handle button presses
- * 3. Using Alert for messages
- * 4. Updating screen with useState
- */
+
 const ButtonEvents = () => {
   // State to remember data
   const [counter, setCounter] = useState(0);

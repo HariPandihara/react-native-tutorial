@@ -1,27 +1,20 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 
-/**
- * TOUCHABLE EXAMPLES - LESSON 3
- * 
- * What you'll learn:
- * 1. Different touchable components
- * 2. Custom button styling
- * 3. Visual feedback
- * 4. Multiple touch events
- */
+
 const TouchableExamples = () => {
   const [tapCount, setTapCount] = useState(0);
   const [colorIndex, setColorIndex] = useState(0);
   
   // Different colors for background
   const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7'];
-
+  
   const handleTap = () => {
     setTapCount(tapCount + 1);
   };
 
   const changeColor = () => {
+    
     setColorIndex((colorIndex + 1) % colors.length);
   };
 

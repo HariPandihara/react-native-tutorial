@@ -45,7 +45,7 @@ const BeginnerTutorialScreen = () => {
           }}
           onPress={() => setCurrentLesson(1)}
         >
-          1. Button Events
+          1.Button Event
         </Text>
         
         <Text
