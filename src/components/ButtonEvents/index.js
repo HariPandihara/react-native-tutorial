@@ -1,164 +1,198 @@
 import React, { useState } from 'react';
-import { View, Text, Button, Alert } from 'react-native';
-import styles from './styles';
+import { View, Text, Button, Alert, StyleSheet } from 'react-native';
 
 /**
- * BUTTON EVENTS COMPONENT
+ * BUTTON EVENTS - LESSON 1
  * 
- * Theory:
- * - Demonstrates different ways to handle button press events
- * - Shows how to pass parameters to event handlers
- * - Explains the event object structure
- * 
- * Key Concepts:
- * 1. Simple onPress handlers
- * 2. Passing parameters to handlers
- * 3. Using Alert for user feedback
- * 4. Disabling buttons based on state
+ * What you'll learn:
+ * 1. What is an event?
+ * 2. How to handle button presses
+ * 3. Using Alert for messages
+ * 4. Updating screen with useState
  */
 const ButtonEvents = () => {
-  const [pressCount, setPressCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(null);
+  // State to remember data
+  const [counter, setCounter] = useState(0);
+  const [message, setMessage] = useState('Press any button!');
 
-  // Simple event handler
-  const handleSimplePress = () => {
-    setPressCount(prev => prev + 1);
+  // Event Handler Functions
+  const handleIncrement = () => {
+    setCounter(counter + 1);
+    setMessage('You increased the counter! ➕');
   };
 
-  // Event handler with parameters
-  const handleItemPress = (itemName) => {
-    setSelectedItem(itemName);
-    Alert.alert('Item Selected', `You selected: ${itemName}`);
+  const handleDecrement = () => {
+    setCounter(counter - 1);
+    setMessage('You decreased the counter! ➖');
   };
 
-  // Event handler that simulates API call
-  const handleApiCall = () => {
-    setIsLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      Alert.alert('Success', 'Data loaded successfully!');
-    }, 2000);
-  };
-
-  // Event handler with event object
-  const handleEventObject = (event) => {
-    console.log('Event Object:', event);
-    Alert.alert('Event Info', 'Check console for event object details');
-  };
-
-  // Reset everything
   const handleReset = () => {
-    setPressCount(0);
-    setSelectedItem(null);
-    setIsLoading(false);
+    setCounter(0);
+    setMessage('Counter reset! 🔄');
   };
 
-  const items = ['Apple', 'Banana', 'Orange', 'Grapes'];
+  const handleAlert = () => {
+    Alert.alert('Hello!', 'This is an alert message!');
+    setMessage('You showed an alert! 📢');
+  };
+
+  const handleGreeting = () => {
+    Alert.alert('Welcome!', 'Nice to meet you! 👋');
+    setMessage('You sent a greeting! 🎉');
+  };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>1. Button Events</Text>
-
-      {/* Simple Button Press */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Simple onPress:</Text>
-        <Button 
-          title={`Pressed ${pressCount} times`}
-          onPress={handleSimplePress}
-          color="#2196F3"
-        />
-      </View>
-
-      {/* Button with Loading State */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Loading State:</Text>
-        <Button 
-          title={isLoading ? "Loading..." : "Simulate API Call"}
-          onPress={handleApiCall}
-          color="#4CAF50"
-          disabled={isLoading}
-        />
-      </View>
-
-      {/* Multiple Buttons with Parameters */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Buttons with Parameters:</Text>
-        <Text style={styles.selectedText}>
-          Selected: {selectedItem || 'None'}
-        </Text>
-        <View style={styles.buttonGroup}>
-          {items.map((item, index) => (
-            <View key={index} style={styles.smallButton}>
-              <Button 
-                title={item}
-                onPress={() => handleItemPress(item)}
-                color="#FF9800"
-              />
-            </View>
-          ))}
-        </View>
-      </View>
-
-      {/* Alert Examples */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Alert Dialogs:</Text>
-        <View style={styles.buttonGroup}>
-          <View style={styles.smallButton}>
-            <Button 
-              title="Simple Alert"
-              onPress={() => Alert.alert('Hello!', 'This is a simple alert')}
-              color="#9C27B0"
-            />
-          </View>
-          <View style={styles.smallButton}>
-            <Button 
-              title="Confirm Dialog"
-              onPress={() => 
-                Alert.alert(
-                  'Confirm',
-                  'Are you sure you want to proceed?',
-                  [
-                    { text: 'Cancel', style: 'cancel' },
-                    { text: 'OK', onPress: () => console.log('Confirmed') }
-                  ]
-                )
-              }
-              color="#E91E63"
-            />
-          </View>
-        </View>
-      </View>
-
-      {/* Reset Button */}
-      <View style={styles.section}>
-        <Button 
-          title="Reset Everything"
-          onPress={handleReset}
-          color="#f44336"
-        />
-      </View>
-
-      {/* Theory Explanation */}
+      <Text style={styles.title}>Lesson 1: Button Events</Text>
+      
+      {/* Theory Section */}
       <View style={styles.theoryBox}>
-        <Text style={styles.theoryTitle}>🎯 Button Events Theory:</Text>
+        <Text style={styles.theoryTitle}>What are Events? 🤔</Text>
         <Text style={styles.theoryText}>
-          • <Text style={{ fontWeight: 'bold' }}>onPress</Text> - Main event for button interactions
+          • <Text style={styles.bold}>Events</Text> are user actions like tapping buttons
         </Text>
         <Text style={styles.theoryText}>
-          • <Text style={{ fontWeight: 'bold' }}>Arrow functions</Text> - Use {`() => handlePress(param)`} to pass parameters
+          • <Text style={styles.bold}>onPress</Text> is the event for button taps
         </Text>
         <Text style={styles.theoryText}>
-          • <Text style={{ fontWeight: 'bold' }}>disabled prop</Text> - Prevent multiple clicks during loading
+          • When button is pressed, it calls a function
         </Text>
         <Text style={styles.theoryText}>
-          • <Text style={{ fontWeight: 'bold' }}>Alert.alert()</Text> - Show native alert dialogs
+          • The function can update the screen or show messages
+        </Text>
+      </View>
+
+      {/* Counter Display */}
+      <View style={styles.counterBox}>
+        <Text style={styles.counterText}>{counter}</Text>
+        <Text style={styles.messageText}>{message}</Text>
+      </View>
+
+      {/* Counter Buttons */}
+      <View style={styles.buttonGroup}>
+        <Text style={styles.sectionTitle}>Counter Buttons:</Text>
+        <Button title="Increase +" onPress={handleIncrement} color="#4CAF50" />
+        <Button title="Decrease -" onPress={handleDecrement} color="#FF6B6B" />
+        <Button title="Reset to 0" onPress={handleReset} color="#FFA500" />
+      </View>
+
+      {/* Alert Buttons */}
+      <View style={styles.buttonGroup}>
+        <Text style={styles.sectionTitle}>Alert Buttons:</Text>
+        <Button title="Show Alert" onPress={handleAlert} color="#2196F3" />
+        <Button title="Say Hello" onPress={handleGreeting} color="#9C27B0" />
+      </View>
+
+      {/* Simple Explanation */}
+      <View style={styles.explanation}>
+        <Text style={styles.explanationTitle}>How It Works:</Text>
+        <Text style={styles.explanationText}>
+          1. You press a button
+        </Text>
+        <Text style={styles.explanationText}>
+          2. The <Text style={styles.code}>onPress</Text> event fires
+        </Text>
+        <Text style={styles.explanationText}>
+          3. It calls the function (like <Text style={styles.code}>handleIncrement</Text>)
+        </Text>
+        <Text style={styles.explanationText}>
+          4. The function updates the screen
         </Text>
       </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 20,
+    color: '#2196F3',
+  },
+  theoryBox: {
+    backgroundColor: '#e3f2fd',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+  theoryTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: '#1976D2',
+  },
+  theoryText: {
+    fontSize: 14,
+    marginBottom: 5,
+    lineHeight: 20,
+  },
+  bold: {
+    fontWeight: 'bold',
+  },
+  counterBox: {
+    alignItems: 'center',
+    padding: 20,
+    backgroundColor: 'white',
+    borderRadius: 10,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  counterText: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    color: '#2196F3',
+  },
+  messageText: {
+    fontSize: 16,
+    color: '#666',
+    marginTop: 10,
+    textAlign: 'center',
+  },
+  buttonGroup: {
+    backgroundColor: 'white',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 15,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: '#333',
+  },
+  explanation: {
+    backgroundColor: '#f8f9fa',
+    padding: 15,
+    borderRadius: 10,
+    marginTop: 10,
+  },
+  explanationTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: '#333',
+  },
+  explanationText: {
+    fontSize: 14,
+    marginBottom: 5,
+    color: '#555',
+  },
+  code: {
+    fontFamily: 'monospace',
+    backgroundColor: '#eee',
+    padding: 2,
+    borderRadius: 3,
+  },
+});
 
 export default ButtonEvents;

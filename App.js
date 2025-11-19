@@ -1,12 +1,13 @@
 import React from 'react';
 import { SafeAreaView, StatusBar } from 'react-native';
-import EventHandlingScreen from './src/screens/EventHandlingScreen';
+import BeginnerTutorialScreen from './src/screens/BeginnerTutorialScreen';
+// import BeginnerTutorialScreen from './screens/BeginnerTutorialScreen';
 
 const App = () => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <StatusBar barStyle="dark-content" />
-      <EventHandlingScreen />
+      <BeginnerTutorialScreen />
     </SafeAreaView>
   );
 };
