@@ -1,13 +1,13 @@
 import React from 'react';
 import { SafeAreaView, StatusBar } from 'react-native';
-import StylingScreen from './src/screens/StylingScreen'
-// import StylingScreen from './screens/StylingScreen';
+// import ComponentsScreen from './screens/ComponentsScreen';
+import ComponentsScreen from './src/screens/ ComponentsScreen';
 
 const App = () => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <StatusBar barStyle="dark-content" />
-      <StylingScreen />
+      <ComponentsScreen />
     </SafeAreaView>
   );
 };
