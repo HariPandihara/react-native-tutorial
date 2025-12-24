@@ -1,15 +1,38 @@
 import React from 'react';
-import { SafeAreaView, StatusBar } from 'react-native';
-// import PropsExampleScreen from '../screens/PropsExampleScreen';
-import PropsExampleScreen from '../react-native-tutorial/src/screens/PropsExampleScreen'
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import TodoContainer from './src/components/TodoContainer';
+// import TodoContainer from './components/TodoContainer';po
 
-const App = () => {
+export default function App() {
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <StatusBar barStyle="dark-content" />
-      <PropsExampleScreen />
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>My Todo App</Text>
+        <Text style={styles.subtitle}>Learn Components Easily</Text>
+      </View>
+      <TodoContainer />
     </SafeAreaView>
   );
-};
+}
 
-export default App;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  header: {
+    padding: 20,
+    backgroundColor: 'white',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  subtitle: {
+    fontSize: 14,
+    color: 'gray',
+    marginTop: 5,
+  },
+});
