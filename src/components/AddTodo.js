@@ -1,3 +1,4 @@
+// components/AddTodo.js - UPDATED
 import React, { useState } from 'react';
 import {
   View,
@@ -5,37 +6,51 @@ import {
   Button,
   StyleSheet,
   Alert,
+  TouchableOpacity,
+  Text,
 } from 'react-native';
 
-// This is a Functional Component
-// It's just a simple function that returns JSX
 const AddTodo = ({ onAdd }) => {
-  // Local state for the input text
   const [text, setText] = useState('');
+  const [isImportant, setIsImportant] = useState(false);
 
-  // Function to handle adding todo
   const handleAdd = () => {
     if (text.trim().length === 0) {
       Alert.alert('Oops!', 'Please enter a todo');
       return;
     }
     
-    onAdd(text); // Call parent function
-    setText(''); // Clear input
+    // Add "IMPORTANT:" prefix if marked important
+    const finalText = isImportant ? `⭐ ${text}` : text;
+    onAdd(finalText);
+    setText('');
+    setIsImportant(false);
   };
 
   return (
     <View style={styles.container}>
-      <TextInput
-        style={styles.input}
-        placeholder="What needs to be done?"
-        value={text}
-        onChangeText={setText}
-        onSubmitEditing={handleAdd}
-      />
-      <View style={styles.buttonContainer}>
+      <View style={styles.inputRow}>
+        <TextInput
+          style={styles.input}
+          placeholder="What needs to be done?"
+          value={text}
+          onChangeText={setText}
+          onSubmitEditing={handleAdd}
+        />
+        
+        <TouchableOpacity
+          style={[styles.importantButton, isImportant && styles.importantActive]}
+          onPress={() => setIsImportant(!isImportant)}
+        >
+          <Text style={styles.importantButtonText}>
+            {isImportant ? '⭐' : '☆'}
+          </Text>
+        </TouchableOpacity>
+      </View>
+      
+      <View style={styles.buttonRow}>
         <Button 
-          title="Add Todo" 
+          title={`Add Todo ${isImportant ? '(⭐)' : ''}`} 
           onPress={handleAdd} 
           color="#4CAF50"
         />
@@ -46,17 +61,40 @@ const AddTodo = ({ onAdd }) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 20,
+    marginBottom: 15,
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   input: {
+    flex: 1,
     backgroundColor: 'white',
     padding: 15,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#ddd',
     fontSize: 16,
+    marginRight: 10,
   },
-  buttonContainer: {
+  importantButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFECB3',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#FFD54F',
+  },
+  importantActive: {
+    backgroundColor: '#FFF3E0',
+    borderColor: '#FF8A65',
+  },
+  importantButtonText: {
+    fontSize: 20,
+  },
+  buttonRow: {
     marginTop: 10,
   },
 });
